@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DigiShakti – Tum Akele Nahi Ho</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5fa;--surface:#ffffff;--text:#2d1b4e;--muted:#6b5a85;--primary:#7c3aed;--primary2:#a855f7;--pink:#fbcfe8;--pink2:#fdf2f8;--line:#f0d9ee;--danger:#e11d48;--shadow:0 8px 24px rgba(124,58,237,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1030;--surface:#261746;--text:#f5ecff;--muted:#c4b3e0;--pink:#4a2457;--pink2:#2f1c4f;--line:#42306a;--shadow:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#1a1030;--surface:#261746;--text:#f5ecff;--muted:#c4b3e0;--pink:#4a2457;--pink2:#2f1c4f;--line:#42306a;--shadow:0 8px 24px rgba(0,0,0,.35)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--primary)}
+nav{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 14px}
+nav b{font-size:18px;color:var(--primary);white-space:nowrap}
+nav .links{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:99px;background:var(--pink2)}
+section{padding:48px 18px;max-width:980px;margin:0 auto}
+h2{font-size:clamp(22px,5vw,32px);margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 24px}
+.hero{max-width:none;text-align:center;padding:64px 18px 56px;background:linear-gradient(160deg,var(--pink) 0%,var(--pink2) 45%,#e9d5ff 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(160deg,#4a2457,#2a1850 60%,#3b1d6e)}}
+.hero .wrap{max-width:720px;margin:auto}
+.badge{display:inline-block;background:var(--surface);color:var(--primary);font-weight:600;font-size:13px;padding:6px 14px;border-radius:99px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(36px,10vw,64px);line-height:1.1;margin:18px 0 12px;font-weight:800;background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(16px,4vw,19px);color:var(--muted);margin:0 auto 26px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:17px;padding:16px 28px;border-radius:99px;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--primary),var(--primary2));box-shadow:0 10px 24px rgba(124,58,237,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--surface);color:var(--primary);box-shadow:var(--shadow);border:2px solid var(--primary)}
+.btn.block{width:100%}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.card .ic{font-size:34px}
+.card h3{margin:8px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.step{position:relative;padding-top:34px}
+.num{position:absolute;top:-14px;left:20px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#db2777);color:#fff;font-weight:700;display:grid;place-items:center;box-shadow:var(--shadow)}
+.note{margin-top:20px;background:var(--pink2);border-left:5px solid var(--primary);padding:14px 16px;border-radius:12px;font-size:15px}
+.warn{border-left-color:var(--danger)}
+.tick{list-style:none;padding:0;margin:0}
+.tick li{padding:8px 0 8px 34px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+.tick li:last-child{border:0}
+.tick li::before{content:"🔍";position:absolute;left:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;display:grid;place-items:center}
+.help{text-align:center}
+.help .no{font-size:42px;font-weight:800;color:var(--primary);line-height:1.1}
+.help .btn{margin-top:14px;font-size:15px;padding:12px 20px}
+.botbox{background:linear-gradient(135deg,var(--primary),#c026d3);color:#fff;border-radius:28px;text-align:center;padding:36px 20px;box-shadow:var(--shadow)}
+.botbox h2{color:#fff}
+.botbox p{margin:0 0 20px;opacity:.92}
+.botbox .btn{background:#fff;color:var(--primary);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"＋";color:var(--primary)}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 14px;color:var(--muted);font-size:15px}
+footer{text-align:center;padding:36px 18px 48px;background:var(--pink);font-weight:600}
+footer small{display:block;font-weight:400;color:var(--muted);margin-top:8px}
+#chat{position:fixed;inset:0;z-index:50;background:rgba(30,10,60,.55);display:none;align-items:flex-end;justify-content:center}
+#chat.on{display:flex}
+.cbox{background:var(--surface);width:100%;max-width:480px;height:82%;border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.chead{background:linear-gradient(90deg,var(--primary),#c026d3);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.chead button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-line}
+.m.b{background:var(--pink2);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.qr button{font:inherit;font-size:13px;font-weight:500;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:99px;padding:8px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>💜 DigiShakti</b>
+  <div class="links">
+    <a href="#abuse">Abuse</a><a href="#deepfake">Deepfake</a><a href="#report">Report</a><a href="#helpline">Helpline</a><a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="badge">🛡️ Online Safety for Every Girl</span>
+    <h1>Tum Akele Nahi Ho 💜</h1>
+    <p>Online abuse, deepfake ya cyber harassment? Darro mat. Galti tumhari nahi hai. Hum saath hain, step-by-step.</p>
+    <a class="btn" href="#helpline">🆘 Mujhe Help Chahiye</a>
+  </div>
+</section>
+
+<section id="abuse">
+  <h2>📱 Abusive Message Aaye To Kya Kare?</h2>
+  <p class="sub">Bas 3 simple steps yaad rakho. Ghabrana nahi hai! 💪</p>
+  <div class="grid g3">
+    <div class="card step"><div class="num">1</div><div class="ic">📸</div><h3>Screenshot Save Karo</h3><p>Message, profile name, username, date aur time ka screenshot lo. Ye tumhara saboot hai. Message delete mat karna!</p></div>
+    <div class="card step"><div class="num">2</div><div class="ic">🚫</div><h3>Block Karo</h3><p>Us insaan ko turant block karo. Reply mat do, behes mat karo. Apni peace sabse pehle. 🕊️</p></div>
+    <div class="card step"><div class="num">3</div><div class="ic">📢</div><h3>Report Karo</h3><p>App mein "Report" dabao. Phir cybercrime.gov.in par complaint karo. Kisi bade (parents/teacher) ko bhi batao.</p></div>
+  </div>
+  <div class="note">💡 <b>Yaad rakho:</b> Blackmail ya dhamki par kabhi paise ya photos mat bhejo. Seedha help lo.</div>
+</section>
+
+<section id="deepfake">
+  <h2>🕵️‍♀️ Deepfake / Morphed Photo Pehchano</h2>
+  <p class="sub">Deepfake matlab AI se banayi gayi fake photo ya video. Aise pakdo:</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>👀 Photo / Video Mein Dekho</h3>
+      <ul class="tick">
+        <li>Chehra aur gardan ka colour alag lagta hai</li>
+        <li>Haath ki ungliyan ya kaan ajeeb dikhte hain</li>
+        <li>Aankhein kam blink karti hain ya nazar ajeeb hai</li>
+        <li>Baal ke edges blur ya kate hue hain</li>
+        <li>Light aur parchhai (shadow) match nahi karti</li>
+        <li>Lip movement aur awaaz sync nahi hoti</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✅ Confirm Kaise Kare?</h3>
+      <ul class="tick">
+        <li>Google Lens ya Reverse Image Search se original photo dhundo</li>
+        <li>Check karo ki photo kahan se aayi hai</li>
+        <li>Viral message ko aage forward mat karo</li>
+        <li>Shak ho to kisi trusted bade se poochho</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn">⚠️ <b>Agar tumhari fake photo bani hai:</b> Tum galat nahi ho. Screenshot aur link save karo, platform par report karo, aur cybercrime.gov.in par complaint karo. Intimate photo ke liye <b>StopNCII.org</b> bhi use kar sakti ho, wo photo ko online failne se rokne mein madad karta hai.</div>
+</section>
+
+<section id="report">
+  <h2>📝 Report Kaise Kare?</h2>
+  <p class="sub">National Cyber Crime Portal par complaint karna free hai.</p>
+  <ol class="steps">
+    <li><span>🌐 <b>Website kholo:</b> <a href="http://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></span></li>
+    <li><span>👩 <b>"Report Women/Child Related Crime"</b> option chuno. Anonymous report bhi ho sakti hai.</span></li>
+    <li><span>✍️ <b>Poori detail likho:</b> kya hua, kab hua, kisne kiya (username/number/link).</span></li>
+    <li><span>📎 <b>Screenshots upload karo:</b> chats, photos, profile links.</span></li>
+    <li><span>📲 <b>Mobile number se verify karo</b> aur form submit karo.</span></li>
+    <li><span>🔖 <b>Acknowledgement number save karo.</b> Isse complaint ka status track hoga.</span></li>
+  </ol>
+  <a class="btn block" href="http://cybercrime.gov.in" target="_blank" rel="noopener">🚀 cybercrime.gov.in Kholo</a>
+</section>
+
+<section id="helpline">
+  <h2>☎️ Helpline Numbers</h2>
+  <p class="sub">Ek tap par call karo. Ye numbers India mein kaam karte hain.</p>
+  <div class="grid g2 help">
+    <div class="card"><div class="ic">🚨</div><div class="no">112</div><h3>Emergency</h3><p>Police, ambulance, fire. Turant khatra ho to.</p><a class="btn" href="tel:112">📞 Call 112</a></div>
+    <div class="card"><div class="ic">👩‍🦰</div><div class="no">1091</div><h3>Women Helpline</h3><p>Mahilaon ke khilaf harassment ya hinsa par.</p><a class="btn" href="tel:1091">📞 Call 1091</a></div>
+    <div class="card"><div class="ic">🤝</div><div class="no">181</div><h3>Mahila Helpline</h3><p>Salah, support aur sahi jagah tak pahunchne mein madad.</p><a class="btn" href="tel:181">📞 Call 181</a></div>
+    <div class="card"><div class="ic">💻</div><div class="no">1930</div><h3>Cyber Crime Helpline</h3><p>Online paise ki fraud ya cyber crime hone par turant call karo.</p><a class="btn" href="tel:1930">📞 Call 1930</a></div>
+  </div>
+</section>
+
+<section id="bot">
+  <div class="botbox">
+    <div style="font-size:48px">🤖</div>
+    <h2>Chat With Our Bot</h2>
+    <p>Kuch samajh nahi aa raha? Suraksha Saathi tumhe simple steps batayega. Koi judge nahi karega. 💜</p>
+    <a class="btn" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=07dc5f21-7d2d-4c96-b887-d201de878ec6" target="_blank" rel="noopener">💬 Suraksha Saathi Bot se Baat Karo</a>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>❓ FAQ</h2>
+  <p class="sub">Aksar poochhe jaane wale sawaal</p>
+  <details><summary>Kya meri complaint secret rahegi?</summary><p>Portal par tum anonymous report ka option use kar sakti ho. Phir bhi kisi bharose ke bade ko saath rakhna acha rehta hai.</p></details>
+  <details><summary>Kya galti meri hai agar kisi ne meri photo ka misuse kiya?</summary><p>Bilkul nahi. Galti hamesha us insaan ki hoti hai jo abuse ya blackmail karta hai. Tum sharminda mat ho.</p></details>
+  <details><summary>Screenshot mein kya-kya hona chahiye?</summary><p>Message, sender ka naam/username/number, profile link, date aur time. Chat delete mat karo.</p></details>
+  <details><summary>Koi dhamki de raha hai ki photo viral kar dega, kya karu?</summary><p>Paise ya aur photos mat bhejo. Baat cheet band karo, saboot save karo, aur turant 112 ya cybercrime.gov.in par batao. Kisi trusted bade ko bhi batao.</p></details>
+  <details><summary>Report karne mein paise lagte hain?</summary><p>Nahi, cybercrime.gov.in par report karna free hai.</p></details>
+  <details><summary>Agar main bahut dar gayi hoon to?</summary><p>Ye normal hai. Kisi dost, parents ya teacher se baat karo. Mahila Helpline 181 par bhi baat kar sakti ho.</p></details>
+</section>
+
+<footer>
+  💜 Made with love for every girl's safety
+  <small>DigiShakti • Ye sirf awareness ke liye hai. Emergency mein hamesha 112 dial karo.</small>
+</footer>
+
+<div id="chat" onclick="if(event.target===this)closeChat()">
+  <div class="cbox">
+    <div class="chead"><span>🤖 Suraksha Saathi</span><button onclick="closeChat()" aria-label="Close">✕</button></div>
+    <div id="msgs"></div>
+    <div class="qr" id="qr"></div>
+  </div>
+</div>
+
+<script>
+const A={
+"🚫 Abusive message aaya":"Tumne sahi kiya jo poochha. 💜\n1️⃣ Screenshot save karo\n2️⃣ Us insaan ko block karo\n3️⃣ App mein aur cybercrime.gov.in par report karo\n\nReply mat do aur kisi bade ko batao.",
+"🖼️ Meri fake photo bani":"Ye tumhari galti nahi hai. 💜\n• Photo/link ka screenshot save karo\n• Platform par report karo\n• cybercrime.gov.in par complaint karo\n• Intimate photo ho to StopNCII.org use karo\n\nKisi trusted bade ko zaroor batao.",
+"📝 Report kaise karu?":"cybercrime.gov.in kholo, 'Report Women/Child Related Crime' chuno, detail likho, screenshots upload karo, mobile verify karo aur acknowledgement number save karo. ✅",
+"😰 Koi dhamki de raha hai":"Ghabrao mat. Paise ya photos bilkul mat bhejo. Baat band karo, saboot save karo.\n\nAbhi 112 ya 1930 par call karo, aur kisi bharose ke bade ko batao. Tum akeli nahi ho. 💜",
+"☎️ Helpline numbers":"🚨 112 Emergency\n👩 1091 Women Helpline\n🤝 181 Mahila Helpline\n💻 1930 Cyber Crime Helpline"
+};
+const msgs=document.getElementById('msgs'),qr=document.getElementById('qr');
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function openChat(){document.getElementById('chat').classList.add('on');if(!msgs.children.length){add("Namaste! 👋 Main Suraksha Saathi hoon. Batao, kis cheez mein help chahiye?","b")}}
+function closeChat(){document.getElementById('chat').classList.remove('on')}
+Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{add(k,'u');setTimeout(()=>add(A[k],'b'),350)};qr.appendChild(b)});
+</script>
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/07dc5f21-7d2d-4c96-b887-d201de878ec6/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "07dc5f21-7d2d-4c96-b887-d201de878ec6" })
+    )
+</script>
+</body>
+</html>
